@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 """Build index.html and archive.html, check the rendered numbers, take screenshots.
 Refuses to run unless reports/latest.json says the current data is verified. Needs: pip install playwright (Chromium)."""
-import csv, json, re, sys, shutil, threading, functools, http.server, pathlib, datetime, html, glob
+import csv, json, subprocess, re, sys, shutil, threading, functools, http.server, pathlib, datetime, html, glob
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent
 rep = json.load(open(R / "reports/latest.json"))
 if not rep["verified"]: sys.exit("Data is not verified. Run tools/verify.py first.")
 day = datetime.date.fromisoformat(rep["checked_at"][:10]); nice = f"{day.day} {day:%B %Y}"
+if subprocess.run([sys.executable, str(R / "tools/verify_feed.py")]).returncode: sys.exit("Feed is not valid.")
 src = (R / "src/page.html").read_text(encoding="utf-8")
 src = re.sub(r'<meta name="dash[^>]*>\n?|<link rel="stylesheet" href="fonts.css">\n?', "", src)
 def one(a, b):
     global src
     assert src.count(a) == 1, a
     src = src.replace(a, b)
-one('id="title">Fund Markets<', 'id="title">CoreMarkets<')
-one('<a href="#ire">Ireland</a>', '<a href="#ire">Ireland</a><a href="archive.html">Past updates</a>')
-one('</header>', '</header>\n <p id="load-error" role="alert" hidden>The figures could not be loaded. Reload the page to try again.</p>')
-one("when last year's month is not in the file", "when last year's month is not in the table")
 one('<p>Sources: ', f'<p>Figures checked against the publishers on {nice}, {rep["values_compared_with_source"]} values compared. <a href="reports/latest.json">Check report</a></p>\n <p>Sources: ')
 head = lambda t: f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{t}</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="stylesheet" href="assets/fonts.css"><style>body{{margin:0}}html{{scroll-behavior:auto}}</style>'
 (R / "index.html").write_text(head("CoreMarkets") + '<script src="assets/d3.min.js"></script><script src="assets/runtime.js"></script></head><body><div id="dash-root">\n' + src + "\n</div></body></html>\n", encoding="utf-8")
@@ -53,6 +50,9 @@ with sync_playwright() as p:
                 for i, (a, o) in enumerate((("assets", "assets_prev_year"), ("sales_quarter", "sales_quarter_prev_year"), ("sales_ytd", "sales_ytd_prev_year"))):
                     v = tab[r["name"]][i * 3:i * 3 + 3]; a, o = float(r[a]), float(r[o])
                     if abs(float(v[0]) - a / 1000) > .051 or abs(float(v[1]) - o / 1000) > .051 or (v[2] == "n/a") != (not (a > 0 and o > 0)) or (v[2] != "n/a" and abs(float(v[2]) - (a / o - 1) * 100) > .051): errs.append(f"wrong row {r['name']}: {v}")
+            want = [r["id"] for r in json.load(open(R / "data/regulation.json"))["items"] if r["date"] >= datetime.date.today().isoformat()] + [r["id"] for r in json.load(open(R / "data/news.json"))["items"]]
+            got = g.evaluate("[...document.querySelectorAll('[data-id]')].map(e => e.dataset.id)")
+            if sorted(want) != sorted(got): errs.append(f"feed entries missing on the page: {set(want) ^ set(got)}")
         g.screenshot(path=str(R / "screenshots" / f"{name}_{label}.png"), full_page=True)
     b.close()
 srv.shutdown()
