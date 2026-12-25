@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CoreMarkets</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="stylesheet" href="assets/fonts.css?v=1a8d7097db"><style>body{margin:0}html{scroll-behavior:auto}</style><script src="assets/d3.min.js?v=912111098e"></script><script src="assets/runtime.js?v=d415f70083"></script></head><body><div id="dash-root">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CoreMarkets</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:title" content="CoreMarkets"><meta property="og:description" content="Fund markets and regulation in Germany, Luxembourg and Ireland"><meta property="og:url" content="https://bsszzz.github.io/coremarkets/"><meta property="og:image" content="https://bsszzz.github.io/coremarkets/assets/preview.png"><link rel="stylesheet" href="assets/fonts.css?v=1a8d7097db"><style>body{margin:0}html{scroll-behavior:auto}</style><script src="assets/d3.min.js?v=912111098e"></script><script src="assets/runtime.js?v=20508be289"></script></head><body><div id="dash-root">
 <style>
-.fm{--gap:24px;--side:350px;--ink:#1a2230;--soft:#5b6472;--rule:#e0e4ea;--blue:#0f4fa8;--down:#b3261e;--up:#0a7a43;background:#fff;color:var(--ink);font-family:"FM Sans",Arial,sans-serif;font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:48px}
+.fm{--gap:24px;--cg:40px;--side:350px;--ink:#1a2230;--soft:#5b6472;--rule:#e0e4ea;--blue:#0f4fa8;--down:#b3261e;--up:#0a7a43;background:#fff;color:var(--ink);font-family:"FM Sans",Arial,sans-serif;font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:48px}
 .fm,.fm *{box-sizing:border-box}
 .fm-in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 .fm h1,.fm h2,.fm h3{font-weight:700;color:var(--ink);margin:0;line-height:1.2;text-wrap:balance}
@@ -12,11 +12,16 @@
 .fm-rail a{color:var(--ink);text-decoration:none;padding:11px 0;font-weight:600;font-size:15px;white-space:nowrap}
 .fm-rail a:hover,.fm-item a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .fm a:focus-visible,.fm button:focus-visible,.fm select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.fm-tick{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 var(--gap)}
-.fm-q{display:flex;align-items:center;gap:14px;padding:12px 0;min-width:0}
-.fm-q b{display:block;font-weight:600;color:var(--blue);font-size:14px}
-.fm-q span{display:block;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
-.fm-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-areas:"main reg" "main news";grid-template-rows:auto 1fr;gap:36px 40px;padding-top:28px}
+.fm-status{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:0 var(--cg);padding:13px 0;min-height:88px}
+.fm-facts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
+.fm-fact span{display:block;font-size:13px;color:var(--soft)}
+.fm-fact b{display:block;font-size:17px;font-weight:700}
+.fm-fact .fm-soon{color:var(--down)}
+.fm-new{background:#e8f0fb;color:var(--blue);border-radius:4px;padding:1px 6px;font-weight:700;font-size:12px}
+.fm-swipe,.fm-all{display:none}
+.fm-all{font:inherit;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:10px;width:100%;margin-top:14px;cursor:pointer}
+.fm-foot .fm-more{margin:0 0 10px}
+.fm-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-areas:"main reg" "main news";grid-template-rows:auto 1fr;gap:36px var(--cg);padding-top:28px}
 .fm-main{grid-area:main;min-width:0}.fm-reg{grid-area:reg}.fm-news{grid-area:news}
 .fm-side{align-self:start;min-width:0}
 .fm-item{border-top:1px solid var(--rule);padding:11px 0;margin:0}
@@ -76,14 +81,18 @@
 .fm-foot{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;color:var(--soft);font-size:14px}
 .fm-foot p{max-width:92ch;margin:0 0 10px}
 .fm-foot a{color:var(--blue)}
-@media(max-width:1239px){.fm{--side:300px}.fm-grid{column-gap:28px}.fm-t th,.fm-t td{padding-left:4px;padding-right:4px;font-size:13px}.fm-t .fm-l{padding-left:14px}.fm-lead td:first-child{font-size:16px}.fm-lead td:last-child{font-size:17px}.fm-filter button{padding:5px 8px;font-size:12px}.fm-q svg{display:none}}
+@media(max-width:1239px){.fm{--side:300px;--cg:28px}.fm-t th,.fm-t td{padding-left:4px;padding-right:4px;font-size:13px}.fm-t .fm-l{padding-left:14px}.fm-lead td:first-child{font-size:16px}.fm-lead td:last-child{font-size:17px}.fm-filter button{padding:5px 8px;font-size:12px}}
 @media(max-width:1079px){.fm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"reg" "main" "news";grid-template-rows:none}.fm-filter button{padding:5px 11px;font-size:13px}}
-@media(max-width:820px){.fm-q svg{display:block}.fm{--gap:20px}.fm-tick{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-q{padding:8px 0}.fm-q:last-child{grid-column:1/-1}.fm-k{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-k>div:nth-child(n+3){padding-top:0}.fm-two{grid-template-columns:minmax(0,1fr)}.fm-two>div+div{border-top:1px solid var(--rule)}}
-@media(max-width:560px){.fm-lead th:nth-child(2),.fm-lead td:nth-child(2),.fm-lead th:nth-child(6),.fm-lead td:nth-child(6){display:none}.fm-lead th{white-space:normal}.fm-lead td:first-child{font-size:15px}.fm-lead td:last-child{font-size:16px}}
+@media(max-width:1079px){.fm-status{grid-template-columns:2fr 1fr;gap:0 var(--gap)}}
+@media(min-width:700px) and (max-width:1079px){.fm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);align-items:start}.fm-list>.fm-item{height:100%}.fm-list>.fm-item:first-child{margin-top:0}.fm-reg .fm-list{margin-top:12px}.fm-list>.fm-month,.fm-list>.fm-old{grid-column:1/-1}}
+@media(max-width:820px){.fm{--gap:20px}.fm-k{grid-template-columns:repeat(2,minmax(0,1fr))}.fm-k>div:nth-child(n+3){padding-top:0}.fm-two{grid-template-columns:minmax(0,1fr)}.fm-two>div+div{border-top:1px solid var(--rule)}}
+@media(max-width:699px){.fm-swipe{display:inline}.fm-all{display:block}.fm-cut>.fm-item:nth-of-type(n+5){display:none}}
+@media(max-width:560px){.fm-status,.fm-facts2{grid-template-columns:minmax(0,1fr);gap:9px}.fm-fact{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}.fm-fact b{text-align:right;font-size:15px}.fm-fact span:last-child{grid-column:1/-1;text-align:right}.fm-lead th:nth-child(2),.fm-lead td:nth-child(2),.fm-lead th:nth-child(6),.fm-lead td:nth-child(6){display:none}.fm-lead th{white-space:normal}.fm-lead td:first-child{font-size:15px}.fm-lead td:last-child{font-size:16px}}
+@media print{.fm-filter,.fm-pick,.fm-swipe,.fm-all{display:none!important}.fm-cut>.fm-item{display:block!important}.fm-item,.fm-two>div,.fm-t tr{break-inside:avoid}.fm-c svg{max-width:100%}}
 </style>
 <div class="fm"><div class="fm-in">
  <header class="fm-mast"><h1 id="title">CoreMarkets</h1><p id="summary">Fund markets and regulation in Germany, Luxembourg and Ireland</p></header>
- <div class="fm-tick" data-draw="ticker" role="group" aria-label="Net assets in EUR billion with growth against last year"></div>
+ <div class="fm-status" data-draw="status" role="group" aria-label="Status of this page"></div>
  <p id="load-error" role="alert" hidden>The figures could not be loaded. Reload the page to try again.</p>
 <div class="fm-grid">
  <aside class="fm-side fm-reg" id="regulation" aria-labelledby="reg-h"><h2 id="reg-h">Regulation coming up</h2><p class="fm-note">Sorted by date. Links go to the official source unless marked.</p>
@@ -92,6 +101,7 @@
  <main class="fm-main">
  <section class="fm-sec" id="overview" data-embeddable><div class="fm-sech"><div><h2 id="overview-h">Net assets against last year</h2><p class="fm-note">All amounts in EUR billion</p></div></div>
   <div class="fm-scroll"><table class="fm-t fm-lead" data-source="overview" data-row-key="market"><thead><tr><th data-field="market">Market</th><th data-field="date">Latest</th><th data-field="now_bn">Net assets</th><th data-field="compared_with">Compared with</th><th data-field="last_bn">Net assets then</th><th data-field="change_bn">Change</th><th data-field="growth_pct">Growth</th></tr></thead><tbody data-draw="lead"></tbody></table></div>
+  <p class="fm-note" data-draw="irenote"></p>
  </section>
 
  <section class="fm-sec" id="germany"><div class="fm-sech"><div><h2 id="germany-h">Germany</h2><p class="fm-note">Held by investors in Germany. BVI, <span data-draw="asof">—</span></p></div>
@@ -103,12 +113,12 @@
    <div id="kpi-etf" data-embeddable><p>ETFs within retail funds</p><div class="fm-big" data-draw="e-now">—</div><p>Last year <span data-draw="e-last">—</span></p><p>Growth <span class="fm-gr" data-draw="e-gr">—</span></p></div>
   </div>
   <div class="fm-two">
-   <div id="trend" data-embeddable><h3>Net assets</h3><p class="fm-note"><span data-draw="gname">—</span>, growth on the same quarter last year above each pair</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="trend" data-source="germany_yoy"></div></div>
-   <div id="flows" data-embeddable><h3>Net sales</h3><p class="fm-note"><span data-draw="gname">—</span>, growth on the same quarter last year above each pair</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="flows" data-source="germany_yoy"></div></div>
+   <div id="trend" data-embeddable><h3>Net assets</h3><p class="fm-note"><span data-draw="gname">—</span>, with growth on last year</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="trend" data-source="germany_yoy"></div></div>
+   <div id="flows" data-embeddable><h3>Net sales</h3><p class="fm-note"><span data-draw="gname">—</span>, with growth on last year</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="flows" data-source="germany_yoy"></div></div>
   </div>
  </section>
 
- <section class="fm-sec" id="types" data-embeddable><div class="fm-sech"><div><h2 id="types-h">German retail funds by type</h2><p class="fm-note">Open-ended retail funds. Select a column to sort.</p></div></div>
+ <section class="fm-sec" id="types" data-embeddable><div class="fm-sech"><div><h2 id="types-h">German retail funds by type</h2><p class="fm-note">Open-ended retail funds. Select a column to sort.<span class="fm-swipe"> Swipe the table sideways for net sales.</span></p></div></div>
   <div class="fm-scroll"><table class="fm-t" data-source="types" data-row-key="name"><thead>
    <tr class="fm-g"><th></th><th colspan="3">Net assets</th><th colspan="3" class="fm-l">Net sales, quarter</th><th colspan="3" class="fm-l">Net sales, year to date</th></tr>
    <tr><th data-field="name"><button data-sort="name">Fund type</button></th><th data-field="a_now"><button data-sort="a_now">Latest</button></th><th data-field="a_last"><button data-sort="a_last">Last year</button></th><th data-field="a_gr"><button data-sort="a_gr">Growth</button></th><th class="fm-l" data-field="q_now"><button data-sort="q_now">Latest</button></th><th data-field="q_last"><button data-sort="q_last">Last year</button></th><th data-field="q_gr"><button data-sort="q_gr">Growth</button></th><th class="fm-l" data-field="y_now"><button data-sort="y_now">Latest</button></th><th data-field="y_last"><button data-sort="y_last">Last year</button></th><th data-field="y_gr"><button data-sort="y_gr">Growth</button></th></tr></thead><tbody data-draw="rows"></tbody></table></div>
@@ -117,8 +127,8 @@
 
  <section class="fm-sec"><div class="fm-sech"><h2 id="others">Luxembourg and Ireland</h2></div>
   <div class="fm-two">
-   <div id="lux" data-embeddable><h3>Luxembourg</h3><p class="fm-note">Net assets of funds supervised by the CSSF, growth on the same month last year</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="lux-c" data-source="lux_yoy"></div></div>
-   <div id="ire" data-embeddable><h3>Ireland</h3><p class="fm-note">Net assets of Irish domiciled funds, growth on the previous year end</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>Previous year end</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="ire-c" data-source="ire_yoy"></div></div>
+   <div id="lux" data-embeddable><h3>Luxembourg</h3><p class="fm-note">Funds supervised by the CSSF, with growth on last year</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>A year earlier</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="lux-c" data-source="lux_yoy"></div></div>
+   <div id="ire" data-embeddable><h3>Ireland</h3><p class="fm-note">Funds based in Ireland, with growth on the previous year end</p><div class="fm-key"><span><i style="background:#b4c1d6"></i>Previous year end</span><span><i style="background:#0f4fa8"></i>Period shown</span></div><div class="fm-c" data-draw="ire-c" data-source="ire_yoy"></div></div>
   </div>
   <div class="fm-scroll"><table class="fm-t" id="ireland-split" data-source="ire_split" data-row-key="name"><thead><tr><th data-field="name">Irish funds</th><th data-field="now_bn">Latest</th><th data-field="last_bn">End of last year</th><th data-field="change_bn">Change</th><th data-field="growth_pct">Growth</th></tr></thead><tbody data-draw="split"></tbody></table></div>
  </section>
@@ -127,10 +137,10 @@
  <aside class="fm-side fm-news" id="launches" aria-labelledby="news-h"><h2 id="news-h">Fund launches</h2><p class="fm-note">Publicly announced, newest first. Not a recommendation.</p><div class="fm-list" style="margin-top:10px" data-draw="news"></div></aside>
 </div>
  <footer class="fm-foot"><p id="compare">Do not add the three markets together. Germany counts assets held by investors in Germany wherever the fund is based. Luxembourg and Ireland count funds based there, so the same fund can appear twice.</p>
- <p id="notes">Ireland: Irish Funds publishes year ends and one latest month, so the latest month is compared with the end of last year, which is less than twelve months. Luxembourg: when last year's month is not in the table, it is worked out from the 12-month change the CSSF publishes. The CSSF total leaves out vehicles it does not supervise directly, which ALFI adds, so ALFI's headline total is higher. BVI revises past quarters.</p>
+ <details class="fm-more" id="notes"><summary>About the figures</summary><p>Luxembourg: this is the regulator CSSF's total. ALFI's headline total is higher, because it adds vehicles the CSSF does not supervise directly. When last year's month is not in the table, it is worked out from the 12-month change the CSSF publishes.</p><p>Ireland: Irish Funds publishes year ends and one latest month. AIFs are the total minus UCITS.</p><p>Germany: BVI revises past quarters. Asset changes include market movements as well as sales.</p></details>
  <p>Figures checked against the publishers on 25 December 2026, 176 values compared. <a href="reports/latest.json">Check report</a></p>
  <p>Sources: <a href="https://www.bvi.de/en/services/statistics-and-research/investment-statistic/" target="_blank" rel="noopener">BVI</a>, <a href="https://www.cssf.lu/en/statistics/" target="_blank" rel="noopener">CSSF</a>, <a href="https://www.irishfunds.ie/facts-figures/industry-statistics/" target="_blank" rel="noopener">Irish Funds</a></p>
- <p><a href="archive.html">Past updates with screenshots</a></p></footer>
+ <p><a href="archive.html">Past updates</a></p></footer>
 </div></div>
 <script>
 let grp='total',sortKey='a_now',dir=-1;
@@ -201,23 +211,33 @@ let regC='';
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const CN={DE:'Germany',LU:'Luxembourg',IE:'Ireland',EU:'EU',ALL:'All three'},link=(u,x)=>{const a=mk('a','',x);if(/^https:\/\//.test(u))a.href=u;a.target='_blank';a.rel='noopener';return a};
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};
-dash.draw('ticker',el=>{const o=dash.data('overview'),g=dash.data('groups');el.replaceChildren();if(o.status!=='ok'||g.status!=='ok')return;
- const Q=dash.data('quarters').data.slice(-9).map(r=>r.assets_total/1000),L=dash.data('luxembourg').data.slice(-9).map(r=>+r.net_assets_bn),I=dash.data('ireland').data.map(r=>r.total_eur_m/1000),t=g.data.find(r=>r.key==='total'),e=g.data.find(r=>r.key==='ETF');
- [['Germany',o.data[0].now_bn,o.data[0].growth_pct,Q],['Luxembourg',o.data[1].now_bn,o.data[1].growth_pct,L],['Ireland',o.data[2].now_bn,o.data[2].growth_pct,I],['ETFs in Germany',e.a_now,e.a_gr],['German net sales',t.q_now,t.q_gr]].forEach(([n,v,p,h])=>{
-  const q=mk('div','fm-q'),d=mk('div');d.append(mk('b','',n),mk('span','',num(v)));const s=mk('span','',pct(p));s.style.color=col(p);d.append(s);q.append(d);
-  if(h){const x=d3.scaleLinear([0,h.length-1],[2,68]),y=d3.scaleLinear(d3.extent(h),[30,4]);const sv=d3.select(q).append('svg').attr('width',70).attr('height',34).attr('aria-hidden','true');sv.append('path').attr('d',d3.line((_,i)=>x(i),y)(h)).style('fill','none').style('stroke',col(p)).style('stroke-width',1.8)}
-  el.append(q)})});
+const day=d3.utcFormat('%-d %B %Y'),month=d3.utcFormat('%B'),monthY=d3.utcFormat('%B %Y'),dueIn=n=>n===0?'today':n===1?'tomorrow':'in '+n+' days';
+dash.draw('status',el=>{el.replaceChildren();const rep=dash.data('report'),reg=dash.data('regulation'),L=dash.data('luxembourg'),P=dash.data('positions');if(rep.status!=='ok'||L.status!=='ok'||P.status!=='ok')return;
+ const t=today(),fact=(k,v,n,warn)=>{const d=mk('div','fm-fact');d.append(mk('span','',k),mk('b','',v),mk('span',warn?'fm-soon':'',n));return d};
+ const up=new Date(Math.max(Date.parse(rep.data.checked_at.slice(0,10)),Date.parse(dash.data('regulation_checked').data)||0)),old=(t-up)/864e5>45;
+ // publication pattern so far: CSSF about one month after month end, BVI about six weeks after quarter end
+ const plus=(iso,n)=>{const d=new Date(iso),x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)),now=new Date(t),m=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));return x<m?m:x};
+ const due=[['Luxembourg',plus(L.data.at(-1).period_end.slice(0,7)+'-01',3)],['Germany',plus(P.data[0].as_of.slice(0,7)+'-01',5)]].sort((a,b)=>a[1]-b[1]);
+ const next=(reg.data||[]).filter(r=>Date.parse(r.date)>=t&&/^\d/.test(r.when)).sort((a,b)=>d3.ascending(a.date,b.date))[0];
+ const box=mk('div','fm-facts2');box.append(fact('Last updated',day(up),old?'More than 45 days ago, may be out of date':'Figures and regulation',old),
+  fact('Next figures expected',monthY(due[0][1]),+due[0][1]===+due[1][1]?'Luxembourg and Germany':due[0][0]+', then '+due[1][0]+' in '+month(due[1][1])));
+ el.append(box);if(next){const n=Math.round((Date.parse(next.date)-t)/864e5);el.append(fact('Next regulation date',day(new Date(next.date)),(next.country.length===3?'All three':next.country.map(c=>CN[c]).join(', '))+', '+dueIn(n)))}});
+dash.draw('irenote',el=>{const s=dash.data('ireland');el.textContent='';if(s.status!=='ok')return;const [p,c]=s.data.slice(-2).map(r=>new Date(r.period_end)),n=(c.getUTCFullYear()-p.getUTCFullYear())*12+c.getUTCMonth()-p.getUTCMonth();
+ if(n!==12)el.textContent='Ireland\u2019s growth covers '+n+(n===1?' month':' months')+', not 12: Irish Funds has no figure for the same month last year.'});
+let regAll=false;
 dash.draw('reg',el=>{const s=dash.data('regulation');el.replaceChildren();const t=today();
  const d=(s.data||[]).filter(r=>Date.parse(r.date)>=t&&(!regC||r.country.includes(regC)||r.country.includes('EU'))).sort((a,b)=>d3.ascending(a.date,b.date));
  if(!d.length){el.append(mk('p','fm-item','No upcoming changes listed.'));return}
- d.forEach(r=>{const i=mk('article','fm-item'),m=mk('div','fm-meta'),n=Math.round((Date.parse(r.date)-t)/864e5);i.dataset.id=r.id;m.append(mk('strong','',r.when));(r.country.length===3?['ALL']:r.country).forEach(c=>m.append(mk('span','fm-tag',CN[c])));m.append(mk('span','',r.status));
-  if(n<=30&&/^\d/.test(r.when))m.append(mk('span','fm-soon',n===0?'today':n===1?'tomorrow':'in '+n+' days'));
-  const h=mk('h3');h.append(link(r.url,r.title));const x=mk('details','fm-more'),q=mk('p','fm-src');x.append(mk('summary','','Who and what to do'),mk('p','','For: '+r.affects),mk('p','','To do: '+r.action));if(r.detail)x.append(mk('p','',r.detail));
-  q.append(link(r.url,r.source),r.official?'':', secondary source');i.append(m,h,q,x);el.append(i)})});
+ d.forEach(r=>{const i=mk('article','fm-item'),m=mk('div','fm-meta'),n=Math.round((Date.parse(r.date)-t)/864e5);i.dataset.id=r.id;m.append(mk('strong','',r.when));(r.country.length===3?['ALL']:r.country).forEach(c=>m.append(mk('span','fm-tag',CN[c])));m.append(mk('span','',r.status));const sn=(dash.data('seen').data||{})[r.id]||{},rec=d=>d&&(t-Date.parse(d))/864e5<=35;if(rec(sn.added))m.append(mk('span','fm-new','New'));else if(rec(sn.changed))m.append(mk('span','fm-new','Changed'));
+  if(n<=30&&/^\d/.test(r.when))m.append(mk('span','fm-soon',dueIn(n)));
+  const h=mk('h3');h.append(link(r.url,r.title));const x=mk('details','fm-more');x.open=n<=30&&/^\d/.test(r.when);const q=mk('p','fm-src');x.append(mk('summary','','Who and what to do'),mk('p','','For: '+r.affects),mk('p','','To do: '+r.action));if(r.detail)x.append(mk('p','',r.detail));
+  q.append(link(r.url,r.source),r.official?'':', secondary source');i.append(m,h,q,x);el.append(i)});
+ const cut=d.length>5&&!regAll;el.classList.toggle('fm-cut',cut);if(cut){const b=mk('button','fm-all','Show all '+d.length);b.type='button';b.addEventListener('click',()=>{regAll=true;el.classList.remove('fm-cut');b.remove()});el.append(b)}});
 dash.draw('news',el=>{const s=dash.data('news');el.replaceChildren();const d=[...(s.data||[])].sort((a,b)=>d3.descending(a.date,b.date));let k='',box=el;
  d.forEach(r=>{const dt=new Date(r.date),mo=d3.utcFormat('%B %Y')(dt);if(mo!==k){if(k){box=mk('details','fm-old');box.append(mk('summary','fm-month',mo));el.append(box)}else el.append(mk('p','fm-month',mo));k=mo}
   const i=mk('article','fm-item'),m=mk('div','fm-meta'),h=mk('h3'),q=mk('p','fm-src');i.dataset.id=r.id;m.append(mk('span','fm-tag',CN[r.country]),mk('span','',r.company));h.append(link(r.url,r.title));q.append(link(r.url,r.source),r.when?', '+r.when:', '+d3.utcFormat('%-d %b')(dt));i.append(m,h,mk('p','',r.summary),q);box.append(i)})});
 document.querySelectorAll('.fm-filter button').forEach(b=>b.addEventListener('click',()=>{regC=b.dataset.c;document.querySelectorAll('.fm-filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));dash.draw('reg')}));
+addEventListener('beforeprint',()=>document.querySelectorAll('.fm details').forEach(d=>{d.open=true}));
 </script>
 
 </div></body></html>

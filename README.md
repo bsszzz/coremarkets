@@ -6,7 +6,8 @@ Fund markets in Germany, Luxembourg and Ireland, compared with last year.
 - `data/`: the figures. `src/page.html`: the page source.
 - `reports/latest.json`: result of the last number check. `reports/readings.json`: the second reading it used.
 - `data/regulation.json`, `data/news.json`: regulation coming up and fund launches, each with a source. `tools/verify_feed.py` checks them.
-- `screenshots/`: desktop and phone picture of every update.
+- `screenshots/`: desktop and phone picture for every month and every change in the figures.
+- `data/feed_seen.json`: written by the build, marks regulation entries as New or Changed for 35 days.
 
 Update: change `data/`, write a fresh second reading to `reports/readings.json`, then run
 `python3 tools/verify.py && python3 tools/build.py`. The build stops if any number fails.

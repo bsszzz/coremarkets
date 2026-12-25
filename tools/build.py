@@ -8,6 +8,14 @@ rep = json.load(open(R / "reports/latest.json"))
 if not rep["verified"]: sys.exit("Data is not verified. Run tools/verify.py first.")
 day = datetime.date.fromisoformat(rep["checked_at"][:10]); nice = f"{day.day} {day:%B %Y}"
 if subprocess.run([sys.executable, str(R / "tools/verify_feed.py")]).returncode: sys.exit("Feed is not valid.")
+# remember when each regulation entry first appeared or last changed, so the page can mark it New or Changed
+sf = R / "data/feed_seen.json"; first = not sf.exists(); seen = {} if first else json.load(open(sf)); led = {}
+for r in json.load(open(R / "data/regulation.json"))["items"]:
+    k = [r["date"], r["status"]]; e = seen.get(r["id"])
+    if e is None: e = {"key": k} if first else {"key": k, "added": str(datetime.date.today())}
+    elif e["key"] != k: e = {**e, "key": k, "changed": str(datetime.date.today())}
+    led[r["id"]] = e
+json.dump(led, open(sf, "w"), indent=1)
 src = (R / "src/page.html").read_text(encoding="utf-8")
 src = re.sub(r'<meta name="dash[^>]*>\n?|<link rel="stylesheet" href="fonts.css">\n?', "", src)
 def one(a, b):
@@ -16,7 +24,7 @@ def one(a, b):
     src = src.replace(a, b)
 one('<p>Sources: ', f'<p>Figures checked against the publishers on {nice}, {rep["values_compared_with_source"]} values compared. <a href="reports/latest.json">Check report</a></p>\n <p>Sources: ')
 ver = lambda f: f + '?v=' + hashlib.sha256((R / f).read_bytes()).hexdigest()[:10]  # new address whenever a file changes, so browsers never mix old and new files
-head = lambda t: f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{t}</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="stylesheet" href="{ver("assets/fonts.css")}"><style>body{{margin:0}}html{{scroll-behavior:auto}}</style>'
+head = lambda t: f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{t}</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:title" content="CoreMarkets"><meta property="og:description" content="Fund markets and regulation in Germany, Luxembourg and Ireland"><meta property="og:url" content="https://bsszzz.github.io/coremarkets/"><meta property="og:image" content="https://bsszzz.github.io/coremarkets/assets/preview.png"><link rel="stylesheet" href="{ver("assets/fonts.css")}"><style>body{{margin:0}}html{{scroll-behavior:auto}}</style>'
 (R / "index.html").write_text(head("CoreMarkets") + f'<script src="{ver("assets/d3.min.js")}"></script><script src="{ver("assets/runtime.js")}"></script></head><body><div id="dash-root">\n' + src + "\n</div></body></html>\n", encoding="utf-8")
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -55,9 +63,14 @@ with sync_playwright() as p:
             got = g.evaluate("[...document.querySelectorAll('[data-id]')].map(e => e.dataset.id)")
             if sorted(want) != sorted(got): errs.append(f"feed entries missing on the page: {set(want) ^ set(got)}")
         g.screenshot(path=str(R / "screenshots" / f"{name}_{label}.png"), full_page=True)
+    g = b.new_page(viewport={"width": 1200, "height": 630}); g.goto(url); g.wait_for_selector("html[data-ready=ok]"); g.evaluate("document.fonts.ready"); g.screenshot(path=str(R / "assets/preview.png"))
     b.close()
 srv.shutdown()
 if errs: sys.exit("PAGE CHECK FAILED\n" + "\n".join(errs))
+# keep one picture per month, plus one whenever the figures change
+for f in glob.glob(str(R / "screenshots/*.png")):
+    n = pathlib.Path(f).name
+    if n[:7] == name[:7] and n[10:].rsplit("_", 1)[0] == name[10:] and n[:10] != name[:10]: pathlib.Path(f).unlink()
 rows = ""
 for f in sorted(glob.glob(str(R / "screenshots/*_desktop.png")), reverse=True):
     n = pathlib.Path(f).name; m = re.match(r"(\S{10})_DE-(\S{7})_LU-(\S{7})_IE-(\S{7})_desktop", n)
@@ -65,5 +78,5 @@ for f in sorted(glob.glob(str(R / "screenshots/*_desktop.png")), reverse=True):
     d = datetime.date.fromisoformat(m[1]); mo = lambda s: datetime.date.fromisoformat(s + "-01").strftime("%b %Y"); e = html.escape(n)
     rows += f'<tr><td>{d.day} {d:%B %Y}</td><td>{mo(m[2])}</td><td>{mo(m[3])}</td><td>{mo(m[4])}</td><td><a href="screenshots/{e}">Desktop</a></td><td><a href="screenshots/{e.replace("_desktop", "_phone")}">Phone</a></td></tr>\n'
 css = re.search(r"<style>(.*?)</style>", src, re.S)[1]
-(R / "archive.html").write_text(head("CoreMarkets, past updates") + f'<style>{css}</style></head><body><div class="fm"><div class="fm-in"><header class="fm-mast"><h1>Past updates</h1><p>A picture of the page after every update, with the date of the figures for each market.</p></header><nav class="fm-rail"><a href="index.html">Back to CoreMarkets</a></nav><div class="fm-scroll" style="margin-top:28px"><table class="fm-t"><thead><tr><th>Updated</th><th>Germany</th><th>Luxembourg</th><th>Ireland</th><th colspan="2">Screenshots</th></tr></thead><tbody>\n{rows}</tbody></table></div></div></div></body></html>\n', encoding="utf-8")
+(R / "archive.html").write_text(head("CoreMarkets, past updates") + f'<style>{css}</style></head><body><div class="fm"><div class="fm-in"><header class="fm-mast"><h1>Past updates</h1><p>A picture of the page for every month and every change in the figures.</p></header><nav class="fm-rail"><a href="index.html">Back to CoreMarkets</a></nav><div class="fm-scroll" style="margin-top:28px"><table class="fm-t"><thead><tr><th>Updated</th><th>Germany</th><th>Luxembourg</th><th>Ireland</th><th colspan="2">Screenshots</th></tr></thead><tbody>\n{rows}</tbody></table></div></div></div></body></html>\n', encoding="utf-8")
 print("PAGE CHECK PASSED", name)

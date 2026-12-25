@@ -1,0 +1,62 @@
+{
+ "lu-separate-report": {
+  "key": [
+   "2027-01-01",
+   "Final"
+  ]
+ },
+ "ie-cp172": {
+  "key": [
+   "2027-01-08",
+   "Consultation"
+  ]
+ },
+ "ie-fmc-governance": {
+  "key": [
+   "2027-03-31",
+   "Announced"
+  ]
+ },
+ "eu-reporting": {
+  "key": [
+   "2027-04-16",
+   "Final"
+  ]
+ },
+ "lmt-existing-funds": {
+  "key": [
+   "2027-04-16",
+   "Final"
+  ]
+ },
+ "lu-saq": {
+  "key": [
+   "2027-04-30",
+   "Yearly filing"
+  ]
+ },
+ "de-kamarisk-5": {
+  "key": [
+   "2027-05-19",
+   "Final"
+  ]
+ },
+ "eu-amlr": {
+  "key": [
+   "2027-07-10",
+   "Final"
+  ]
+ },
+ "eu-t1": {
+  "key": [
+   "2027-10-11",
+   "Final"
+  ]
+ },
+ "eu-sfdr2": {
+  "key": [
+   "2029-03-31",
+   "Agreed, not adopted"
+  ]
+ }
+}

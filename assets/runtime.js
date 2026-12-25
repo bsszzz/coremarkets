@@ -13,7 +13,7 @@
   const all = () => Object.keys(draws).forEach(run);
   window.dash = {data, calc: (id, o) => { calcs[id] = o; }, draw: (n, f) => { if (f) draws[n] = f; run(n); }};
   Promise.all(files.map(f => fetch('data/' + f + '.csv', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(f); return r.text(); }).then(t => { raw[f] = parse(t); })))
-    .then(() => Promise.all(['regulation', 'news'].map(f => fetch('data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { raw[f] = j.items; raw[f + '_checked'] = j.checked; }, () => {}))))
+    .then(() => Promise.all(['regulation', 'news'].map(f => fetch('data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { raw[f] = j.items; raw[f + '_checked'] = j.checked; }, () => {})).concat([['report', 'reports/latest.json'], ['seen', 'data/feed_seen.json']].map(([k, u]) => fetch(u, {cache: 'no-cache'}).then(r => r.json()).then(j => { raw[k] = j; }, () => {})))))
     .then(() => { status = 'ok'; }, () => { status = 'error'; const n = document.getElementById('load-error'); if (n) n.hidden = false; })
     .then(() => { all(); document.documentElement.dataset.ready = status; });
   let w = innerWidth, t;
