@@ -63,26 +63,25 @@
    "action": "Map your data on delegation, holdings and liquidity tools. Ask your regulator what to file until the new template exists.",
    "status": "Final",
    "detail": "Legal start date. ESMA is still writing the technical standards, and the new template is not expected before the first half of 2029.",
-   "source": "Clearstream on ESMA's plan",
-   "url": "https://www.clearstream.com/clearstream-en/newsroom/260521-5168118",
-   "official": false
+   "source": "Directive (EU) 2024/927, EUR-Lex summary",
+   "url": "https://eur-lex.europa.eu/EN/legal-content/summary/strengthening-the-global-competitiveness-of-eu-investment-funds.html",
+   "official": true
   },
   {
    "id": "lmt-existing-funds",
    "country": [
-    "LU",
-    "IE"
+    "EU"
    ],
    "date": "2027-04-16",
    "when": "16 Apr 2027",
-   "title": "Liquidity tool rules reach older funds",
+   "title": "Detailed liquidity tool rules reach older funds",
    "affects": "UCITS and open-ended AIFs set up before 16 April 2026",
    "action": "Finish updating fund documents and procedures for the chosen tools.",
    "status": "Final",
-   "detail": "",
-   "source": "Arendt regulatory calendar",
-   "url": "https://www.arendt.com/news-insights/ifm-regulatory-calendar/alternative-investment-fund-managers-directive-2-aifmd-2/",
-   "official": false
+   "detail": "Managers in Luxembourg already had to choose their tools by April 2026. This date ends the extra year for the detailed EU rules.",
+   "source": "CSSF circular 26/910 on the ESMA guidelines",
+   "url": "https://www.cssf.lu/wp-content/uploads/cssf26_910eng.pdf",
+   "official": true
   },
   {
    "id": "lu-saq",
@@ -95,10 +94,10 @@
    "affects": "Luxembourg fund managers with a December year end",
    "action": "Compare your answers with the CSSF's review findings from November 2026.",
    "status": "Yearly filing",
-   "detail": "",
-   "source": "CS Avocats on CSSF circular 21/789",
-   "url": "https://www.cs-avocats.lu/investment_management/cssf-thematic-review-ifm-self-assessment-questionnaire-21-789/",
-   "official": false
+   "detail": "Due four months after the end of the financial year.",
+   "source": "CSSF circular 21/789",
+   "url": "https://www.cssf.lu/wp-content/uploads/cssf21_789eng.pdf",
+   "official": true
   },
   {
    "id": "de-kamarisk-5",
@@ -128,9 +127,9 @@
    "action": "Compare customer checks and beneficial owner data with the new EU rules.",
    "status": "Final",
    "detail": "",
-   "source": "UNCTAD on Regulation (EU) 2024/1624",
-   "url": "https://investmentpolicy.unctad.org/investment-policy-monitor/measures/4893/replaces-its-legal-framework-on-anti-money-laundering-and-terrorist-financing",
-   "official": false
+   "source": "Regulation (EU) 2024/1624, Article 90",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32024R1624",
+   "official": true
   },
   {
    "id": "eu-t1",
@@ -160,9 +159,9 @@
    "action": "List which funds could fit the new categories and which names may need to change.",
    "status": "Agreed, not adopted",
    "detail": "Applies two years after publication in the EU's Official Journal.",
-   "source": "A&O Shearman on the Council's announcement",
-   "url": "https://finreg.aoshearman.com/council-and-ep-reach-provisional-agreement-on-sfdr-20",
-   "official": false
+   "source": "Council of the EU",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/19/sustainability-council-and-parliament-strike-deal-on-simpler-transparency-rules-for-financial-product/",
+   "official": true
   }
  ]
 }
