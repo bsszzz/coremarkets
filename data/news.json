@@ -1,0 +1,76 @@
+{
+ "checked": "2026-12-25",
+ "items": [
+  {
+   "id": "swisslife-etf",
+   "country": "IE",
+   "date": "2026-12-22",
+   "company": "Swiss Life Asset Managers",
+   "title": "Swiss Life enters the ETF market with two Irish funds",
+   "summary": "The index funds cover US shares and developed markets worldwide.",
+   "source": "Funds Europe",
+   "url": "https://funds-europe.com/swiss-life-am-makes-etf-debut/"
+  },
+  {
+   "id": "eqt-sef",
+   "country": "LU",
+   "date": "2026-12-16",
+   "company": "EQT",
+   "title": "EQT opens its Scaleup Europe Fund to private investors",
+   "summary": "A closed-end ELTIF run by EQT's Luxembourg manager gives eligible individuals access.",
+   "source": "BeBeez",
+   "url": "https://bebeez.eu/2026/12/17/eqt-opens-the-scaleup-europe-fund-to-private-investors-via-a-new-eltif/"
+  },
+  {
+   "id": "nordea-3",
+   "country": "LU",
+   "date": "2026-12-01",
+   "company": "Nordea Asset Management",
+   "title": "Nordea adds three equity funds in Luxembourg",
+   "summary": "They cover emerging markets, Europe and the US. More are planned for 2027.",
+   "source": "Paperjam",
+   "url": "https://en.paperjam.lu/article/nordea-expands-its-eu120bn-betaplus-offering-in-luxembourg"
+  },
+  {
+   "id": "deka-world400",
+   "country": "DE",
+   "date": "2026-12-01",
+   "company": "Deka",
+   "title": "Deka lists a new world equity ETF",
+   "summary": "The Deka MSCI World 400 UCITS ETF has a German ISIN and invests in developed markets.",
+   "source": "Diebewertung",
+   "url": "https://www.diebewertung.de/anleger-wochenreport-vom-7-bis-13-dezember-2026-faellige-zahlungen-anlagebetrugsprozesse-und-neue-investmentangebote-im-risikocheck/"
+  },
+  {
+   "id": "dnca-etf",
+   "country": "LU",
+   "date": "2026-11-24",
+   "company": "DNCA Finance",
+   "title": "DNCA launches its first active ETF share class",
+   "summary": "It sits in the Luxembourg range and invests in strategic and precious metals.",
+   "source": "Delano",
+   "url": "https://delano.lu/article/dnca-finance-enters-the-active-etf-market-via-luxembourg"
+  },
+  {
+   "id": "msim-etf",
+   "country": "IE",
+   "date": "2026-11-17",
+   "company": "Morgan Stanley Investment Management",
+   "title": "Morgan Stanley starts an active ETF range in Ireland",
+   "summary": "The first four funds are sold in Germany, Italy, Switzerland and the UK, among others.",
+   "source": "Quantisnow",
+   "url": "https://www.quantisnow.com/insight/morgan-stanley-investment-management-launches-active-etf-platform-in-europe-6795356",
+   "when": "mid-Nov"
+  },
+  {
+   "id": "mtip-eltif",
+   "country": "LU",
+   "date": "2026-11-02",
+   "company": "MTIP",
+   "title": "MTIP opens a healthcare technology ELTIF",
+   "summary": "The open-ended Luxembourg fund is aiming for more than EUR 300 million.",
+   "source": "Paperjam",
+   "url": "https://en.paperjam.lu/article/swiss-investor-mtip-launches-luxembourg-evergreen-eltif"
+  }
+ ]
+}

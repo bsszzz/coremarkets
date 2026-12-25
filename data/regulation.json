@@ -1,0 +1,168 @@
+{
+ "checked": "2026-12-25",
+ "items": [
+  {
+   "id": "lu-separate-report",
+   "country": [
+    "LU"
+   ],
+   "date": "2027-01-01",
+   "when": "1 Jan 2027",
+   "title": "Auditor's separate report moves to every three years",
+   "affects": "Luxembourg fund managers and funds",
+   "action": "Check which year your next report falls in. Years before the change still need one every year, and the CSSF can ask more often.",
+   "status": "Final",
+   "detail": "Managers: financial years closing after 1 January 2027. Funds: from 31 January 2027.",
+   "source": "CSSF circulars 26/922 and 26/923",
+   "url": "https://www.cssf.lu/en/2026/12/amendment-of-circulars-cssf-21-789-and-21-790-relating-to-the-self-assessment-questionnaire-management-letter-and-separate-report-for-ifms-and-ucis/",
+   "official": true
+  },
+  {
+   "id": "ie-cp172",
+   "country": [
+    "IE"
+   ],
+   "date": "2027-01-08",
+   "when": "8 Jan 2027",
+   "title": "Last day to comment on the new industry levy",
+   "affects": "Regulated firms in Ireland, including fund service providers",
+   "action": "Work out what the new levy method would cost you and answer if it matters.",
+   "status": "Consultation",
+   "detail": "",
+   "source": "Central Bank of Ireland, CP172",
+   "url": "https://www.centralbank.ie/publication/consultation-papers/cp172-consultation-on-industry-funding-levy-proposals",
+   "official": true
+  },
+  {
+   "id": "ie-fmc-governance",
+   "country": [
+    "IE"
+   ],
+   "date": "2027-03-31",
+   "when": "Early 2027",
+   "title": "New consultation on how fund management companies are governed",
+   "affects": "Irish UCITS management companies and AIFMs",
+   "action": "Review board oversight, delegation and local substance before the paper arrives.",
+   "status": "Announced",
+   "detail": "",
+   "source": "Central Bank of Ireland, Governor's speech",
+   "url": "https://www.centralbank.ie/news/article/speech-governor-makhlouf-irish-funds-annual-global-funds-conference-1-october-2026",
+   "official": true
+  },
+  {
+   "id": "eu-reporting",
+   "country": [
+    "DE",
+    "LU",
+    "IE"
+   ],
+   "date": "2027-04-16",
+   "when": "16 Apr 2027",
+   "title": "Wider fund reporting to regulators becomes law",
+   "affects": "AIFMs and UCITS management companies",
+   "action": "Map your data on delegation, holdings and liquidity tools. Ask your regulator what to file until the new template exists.",
+   "status": "Final",
+   "detail": "Legal start date. ESMA is still writing the technical standards, and the new template is not expected before the first half of 2029.",
+   "source": "Clearstream on ESMA's plan",
+   "url": "https://www.clearstream.com/clearstream-en/newsroom/260521-5168118",
+   "official": false
+  },
+  {
+   "id": "lmt-existing-funds",
+   "country": [
+    "LU",
+    "IE"
+   ],
+   "date": "2027-04-16",
+   "when": "16 Apr 2027",
+   "title": "Liquidity tool rules reach older funds",
+   "affects": "UCITS and open-ended AIFs set up before 16 April 2026",
+   "action": "Finish updating fund documents and procedures for the chosen tools.",
+   "status": "Final",
+   "detail": "",
+   "source": "Arendt regulatory calendar",
+   "url": "https://www.arendt.com/news-insights/ifm-regulatory-calendar/alternative-investment-fund-managers-directive-2-aifmd-2/",
+   "official": false
+  },
+  {
+   "id": "lu-saq",
+   "country": [
+    "LU"
+   ],
+   "date": "2027-04-30",
+   "when": "30 Apr 2027",
+   "title": "Self-assessment questionnaire due at the CSSF",
+   "affects": "Luxembourg fund managers with a December year end",
+   "action": "Compare your answers with the CSSF's review findings from November 2026.",
+   "status": "Yearly filing",
+   "detail": "",
+   "source": "CS Avocats on CSSF circular 21/789",
+   "url": "https://www.cs-avocats.lu/investment_management/cssf-thematic-review-ifm-self-assessment-questionnaire-21-789/",
+   "official": false
+  },
+  {
+   "id": "de-kamarisk-5",
+   "country": [
+    "DE"
+   ],
+   "date": "2027-05-19",
+   "when": "19 May 2027",
+   "title": "KAMaRisk lending rules must be in place",
+   "affects": "German KVGs whose funds lend or buy loans",
+   "action": "Adapt loan processes to section 5. All other parts already apply since 19 November 2026.",
+   "status": "Final",
+   "detail": "Six months after publication.",
+   "source": "BaFin circular 16/2026 (WA)",
+   "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Rundschreiben/2026/rs_16_2026_mindestanforderungen_an_das_risikomanagement_von_kavg.html",
+   "official": true
+  },
+  {
+   "id": "eu-amlr",
+   "country": [
+    "EU"
+   ],
+   "date": "2027-07-10",
+   "when": "10 Jul 2027",
+   "title": "One EU rulebook against money laundering",
+   "affects": "Fund managers and other obliged firms in all three countries",
+   "action": "Compare customer checks and beneficial owner data with the new EU rules.",
+   "status": "Final",
+   "detail": "",
+   "source": "UNCTAD on Regulation (EU) 2024/1624",
+   "url": "https://investmentpolicy.unctad.org/investment-policy-monitor/measures/4893/replaces-its-legal-framework-on-anti-money-laundering-and-terrorist-financing",
+   "official": false
+  },
+  {
+   "id": "eu-t1",
+   "country": [
+    "EU"
+   ],
+   "date": "2027-10-11",
+   "when": "11 Oct 2027",
+   "title": "Securities settle one day after trading (T+1)",
+   "affects": "Fund managers, ETFs, depositaries and transfer agents",
+   "action": "Test trading, cash and currency processes, and check fund dealing cycles.",
+   "status": "Final",
+   "detail": "",
+   "source": "ESMA",
+   "url": "https://www.esma.europa.eu/sites/default/files/2026-10/ESMA71-545613100-2889_One_year_to_go_for_T_1_settlement_the_regulatory_framework_is_complete__now_let_s_make_it_happen_-_Press_release.pdf",
+   "official": true
+  },
+  {
+   "id": "eu-sfdr2",
+   "country": [
+    "EU"
+   ],
+   "date": "2029-03-31",
+   "when": "Around early 2029",
+   "title": "New sustainability categories for funds (SFDR 2.0)",
+   "affects": "Managers of funds with sustainability claims",
+   "action": "List which funds could fit the new categories and which names may need to change.",
+   "status": "Agreed, not adopted",
+   "detail": "Applies two years after publication in the EU's Official Journal.",
+   "source": "A&O Shearman on the Council's announcement",
+   "url": "https://finreg.aoshearman.com/council-and-ep-reach-provisional-agreement-on-sfdr-20",
+   "official": false
+  }
+ ]
+}
