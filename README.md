@@ -1,0 +1,14 @@
+# CoreMarkets
+
+Fund markets in Germany, Luxembourg and Ireland, compared with last year.
+
+- `index.html`: the page (built, do not edit). `archive.html`: past updates.
+- `data/`: the figures. `src/page.html`: the page source.
+- `reports/latest.json`: result of the last number check. `reports/readings.json`: the second reading it used.
+- `screenshots/`: desktop and phone picture of every update.
+
+Update: change `data/`, write a fresh second reading to `reports/readings.json`, then run
+`python3 tools/verify.py && python3 tools/build.py`. The build stops if any number fails.
+
+Sources: [BVI](https://www.bvi.de/en/services/statistics-and-research/investment-statistic/), [CSSF](https://www.cssf.lu/en/statistics/), [Irish Funds](https://www.irishfunds.ie/facts-figures/industry-statistics/). Independent summary, not affiliated with these organisations. Not investment advice.
+Fonts: Newsreader and Libre Franklin (SIL Open Font License). Charts: D3 (ISC).

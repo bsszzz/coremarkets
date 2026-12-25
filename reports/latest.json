@@ -1,0 +1,104 @@
+{
+ "verified": true,
+ "checked_at": "2026-12-25T12:32:58Z",
+ "values_compared_with_source": 176,
+ "data_as_of": {
+  "germany": "2026-09-30",
+  "luxembourg": "2026-10-31",
+  "ireland": "2026-08-31"
+ },
+ "sources": [
+  "https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_DE.pdf",
+  "https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/",
+  "https://www.cssf.lu/fr/2025/12/situation-globale-des-organismes-de-placement-collectif-a-la-fin-du-mois-doctobre-2025/",
+  "https://www.irishfunds.ie/facts-figures/industry-statistics/total-irish-domiciled-funds/",
+  "https://www.irishfunds.ie/facts-figures/industry-statistics/irish-domiciled-ucits/"
+ ],
+ "checks": [
+  {
+   "check": "Second reading agrees: quarters",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Second reading agrees: positions",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Second reading agrees: luxembourg",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Second reading agrees: ireland",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Germany: segments add up to the total in every quarter",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Germany: segments add up in every comparison column",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Germany: 11 fund types add up to retail funds",
+   "passed": true,
+   "detail": "11 types"
+  },
+  {
+   "check": "Germany: both files show the same latest, previous and last-year figures",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Germany: quarters follow each other without gaps",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Luxembourg: dates are in order without gaps",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Ireland: dates are in order without gaps",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "No figures dated in the future",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Luxembourg: 12-month growth matches the CSSF's published figure",
+   "passed": true,
+   "detail": "computed 10.56%, published 10.56%"
+  },
+  {
+   "check": "Ireland: total growth matches the published figure",
+   "passed": true,
+   "detail": "computed 16.6%, published 17%"
+  },
+  {
+   "check": "Ireland: ucits growth matches the published figure",
+   "passed": true,
+   "detail": "computed 18.4%, published 18%"
+  },
+  {
+   "check": "Ireland: UCITS are smaller than the total",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "No implausible jumps in net assets",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

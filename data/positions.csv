@@ -1,0 +1,18 @@
+name,kind,key,assets,assets_prev_quarter,assets_prev_year,sales_quarter,sales_prev_quarter,sales_quarter_prev_year,sales_ytd,sales_ytd_prev_year,as_of,bvi_last_update,source_edition
+Whole market,group,total,5182999.8,5198929.4,4755787.8,38447.7,25969.4,30588.9,112467.3,91906.6,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Open-ended retail funds,group,retail,2073092.8,2048767.9,1781992.4,23820.8,17925.8,20693.1,75466.7,68611.5,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Open-ended Spezialfonds,group,spezial,2378725.8,2408795.0,2253655.3,11718.4,9580.8,11056.9,39318.1,25990.0,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Closed-ended funds,group,closed,66414.7,64935.7,63001.0,1721.4,-346.6,1286.4,1889.2,2659.4,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Discretionary mandates,group,mandates,664766.5,676430.8,657139.1,1187.1,-1190.7,-2447.5,-4206.8,-5354.3,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Equity,category,A,1118387.9,1091616.2,886832.9,19250.8,18737.7,17044.2,57314.0,37048.0,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Balanced,category,M,417868.2,417089.2,377354.1,2497.0,2149.8,436.9,6125.2,2816.5,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Bond,category,R,309151.6,311188.9,291797.3,4085.7,2469.3,3827.3,14690.1,26680.2,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Real estate,category,P,106598.7,109020.2,115640.2,-1774.8,-1464.6,-2029.0,-5007.6,-5600.8,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Money market,category,G,67218.8,65223.9,60950.0,1550.3,-2594.6,855.5,3929.5,6519.2,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Capital protected,category,W,21084.3,20523.0,17241.5,381.0,315.6,333.2,1202.9,-301.5,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Alternative investment,category,X,13687.6,12166.6,10994.5,507.5,110.3,-412.5,1268.7,-438.2,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Other securities,category,S,7634.3,7669.6,6044.1,12.0,336.8,544.3,662.1,2082.1,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Target,category,Z,4745.4,4778.3,4832.9,1.4,39.0,51.6,208.6,273.2,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Hybrid,category,Y,3903.1,4014.6,3854.9,-13.3,-79.0,-46.0,-114.9,-307.1,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+Life cycle,category,C,2813.0,5477.3,6449.9,-2676.8,-2094.3,87.5,-4811.8,-160.0,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf
+ETFs,whereof,ETF,608557.1,584762.5,460366.9,20152.7,17086.5,15252.1,59509.7,43819.5,2026-09-30,2026-11-10,https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_EN.pdf

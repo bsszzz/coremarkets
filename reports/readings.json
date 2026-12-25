@@ -1,0 +1,245 @@
+{
+ "read_at": "2026-12-25",
+ "positions": {
+  "A": {
+   "assets": 1118387.9,
+   "assets_prev_quarter": 1091616.2,
+   "assets_prev_year": 886832.9,
+   "sales_quarter": 19250.8,
+   "sales_prev_quarter": 18737.7,
+   "sales_quarter_prev_year": 17044.2,
+   "sales_ytd": 57314.0,
+   "sales_ytd_prev_year": 37048.0
+  },
+  "R": {
+   "assets": 309151.6,
+   "assets_prev_quarter": 311188.9,
+   "assets_prev_year": 291797.3,
+   "sales_quarter": 4085.7,
+   "sales_prev_quarter": 2469.3,
+   "sales_quarter_prev_year": 3827.3,
+   "sales_ytd": 14690.1,
+   "sales_ytd_prev_year": 26680.2
+  },
+  "M": {
+   "assets": 417868.2,
+   "assets_prev_quarter": 417089.2,
+   "assets_prev_year": 377354.1,
+   "sales_quarter": 2497.0,
+   "sales_prev_quarter": 2149.8,
+   "sales_quarter_prev_year": 436.9,
+   "sales_ytd": 6125.2,
+   "sales_ytd_prev_year": 2816.5
+  },
+  "W": {
+   "assets": 21084.3,
+   "assets_prev_quarter": 20523.0,
+   "assets_prev_year": 17241.5,
+   "sales_quarter": 381.0,
+   "sales_prev_quarter": 315.6,
+   "sales_quarter_prev_year": 333.2,
+   "sales_ytd": 1202.9,
+   "sales_ytd_prev_year": -301.5
+  },
+  "G": {
+   "assets": 67218.8,
+   "assets_prev_quarter": 65223.9,
+   "assets_prev_year": 60950.0,
+   "sales_quarter": 1550.3,
+   "sales_prev_quarter": -2594.6,
+   "sales_quarter_prev_year": 855.5,
+   "sales_ytd": 3929.5,
+   "sales_ytd_prev_year": 6519.2
+  },
+  "S": {
+   "assets": 7634.3,
+   "assets_prev_quarter": 7669.6,
+   "assets_prev_year": 6044.1,
+   "sales_quarter": 12.0,
+   "sales_prev_quarter": 336.8,
+   "sales_quarter_prev_year": 544.3,
+   "sales_ytd": 662.1,
+   "sales_ytd_prev_year": 2082.1
+  },
+  "Z": {
+   "assets": 4745.4,
+   "assets_prev_quarter": 4778.3,
+   "assets_prev_year": 4832.9,
+   "sales_quarter": 1.4,
+   "sales_prev_quarter": 39.0,
+   "sales_quarter_prev_year": 51.6,
+   "sales_ytd": 208.6,
+   "sales_ytd_prev_year": 273.2
+  },
+  "C": {
+   "assets": 2813.0,
+   "assets_prev_quarter": 5477.3,
+   "assets_prev_year": 6449.9,
+   "sales_quarter": -2676.8,
+   "sales_prev_quarter": -2094.3,
+   "sales_quarter_prev_year": 87.5,
+   "sales_ytd": -4811.8,
+   "sales_ytd_prev_year": -160.0
+  },
+  "Y": {
+   "assets": 3903.1,
+   "assets_prev_quarter": 4014.6,
+   "assets_prev_year": 3854.9,
+   "sales_quarter": -13.3,
+   "sales_prev_quarter": -79.0,
+   "sales_quarter_prev_year": -46.0,
+   "sales_ytd": -114.9,
+   "sales_ytd_prev_year": -307.1
+  },
+  "X": {
+   "assets": 13687.6,
+   "assets_prev_quarter": 12166.6,
+   "assets_prev_year": 10994.5,
+   "sales_quarter": 507.5,
+   "sales_prev_quarter": 110.3,
+   "sales_quarter_prev_year": -412.5,
+   "sales_ytd": 1268.7,
+   "sales_ytd_prev_year": -438.2
+  },
+  "P": {
+   "assets": 106598.7,
+   "assets_prev_quarter": 109020.2,
+   "assets_prev_year": 115640.2,
+   "sales_quarter": -1774.8,
+   "sales_prev_quarter": -1464.6,
+   "sales_quarter_prev_year": -2029.0,
+   "sales_ytd": -5007.6,
+   "sales_ytd_prev_year": -5600.8
+  },
+  "ETF": {
+   "assets": 608557.1,
+   "assets_prev_quarter": 584762.5,
+   "assets_prev_year": 460366.9,
+   "sales_quarter": 20152.7,
+   "sales_prev_quarter": 17086.5,
+   "sales_quarter_prev_year": 15252.1,
+   "sales_ytd": 59509.7,
+   "sales_ytd_prev_year": 43819.5
+  },
+  "retail": {
+   "assets": 2073092.8,
+   "assets_prev_quarter": 2048767.9,
+   "assets_prev_year": 1781992.4,
+   "sales_quarter": 23820.8,
+   "sales_prev_quarter": 17925.8,
+   "sales_quarter_prev_year": 20693.1,
+   "sales_ytd": 75466.7,
+   "sales_ytd_prev_year": 68611.5
+  },
+  "spezial": {
+   "assets": 2378725.8,
+   "assets_prev_quarter": 2408795.0,
+   "assets_prev_year": 2253655.3,
+   "sales_quarter": 11718.4,
+   "sales_prev_quarter": 9580.8,
+   "sales_quarter_prev_year": 11056.9,
+   "sales_ytd": 39318.1,
+   "sales_ytd_prev_year": 25990.0
+  },
+  "closed": {
+   "assets": 66414.7,
+   "assets_prev_quarter": 64935.7,
+   "assets_prev_year": 63001.0,
+   "sales_quarter": 1721.4,
+   "sales_prev_quarter": -346.6,
+   "sales_quarter_prev_year": 1286.4,
+   "sales_ytd": 1889.2,
+   "sales_ytd_prev_year": 2659.4
+  },
+  "mandates": {
+   "assets": 664766.5,
+   "assets_prev_quarter": 676430.8,
+   "assets_prev_year": 657139.1,
+   "sales_quarter": 1187.1,
+   "sales_prev_quarter": -1190.7,
+   "sales_quarter_prev_year": -2447.5,
+   "sales_ytd": -4206.8,
+   "sales_ytd_prev_year": -5354.3
+  },
+  "total": {
+   "assets": 5182999.8,
+   "assets_prev_quarter": 5198929.4,
+   "assets_prev_year": 4755787.8,
+   "sales_quarter": 38447.7,
+   "sales_prev_quarter": 25969.4,
+   "sales_quarter_prev_year": 30588.9,
+   "sales_ytd": 112467.3,
+   "sales_ytd_prev_year": 91906.6
+  }
+ },
+ "quarters": {
+  "Q3 2026": {
+   "assets_retail": 2073092.8,
+   "assets_spezial": 2378725.8,
+   "assets_closed": 66414.7,
+   "assets_mandates": 664766.5,
+   "assets_total": 5182999.8,
+   "sales_retail": 23820.8,
+   "sales_spezial": 11718.4,
+   "sales_closed": 1721.4,
+   "sales_mandates": 1187.1,
+   "sales_total": 38447.7
+  },
+  "Q2 2026": {
+   "assets_retail": 2048767.9,
+   "assets_spezial": 2408795.0,
+   "assets_closed": 64935.7,
+   "assets_mandates": 676430.8,
+   "assets_total": 5198929.4,
+   "sales_retail": 17925.8,
+   "sales_spezial": 9580.8,
+   "sales_closed": -346.6,
+   "sales_mandates": -1190.7,
+   "sales_total": 25969.4
+  },
+  "Q3 2025": {
+   "assets_retail": 1781992.4,
+   "assets_spezial": 2253655.3,
+   "assets_closed": 63001.0,
+   "assets_mandates": 657139.1,
+   "assets_total": 4755787.8,
+   "sales_retail": 20693.1,
+   "sales_spezial": 11056.9,
+   "sales_closed": 1286.4,
+   "sales_mandates": -2447.5,
+   "sales_total": 30588.9
+  }
+ },
+ "luxembourg": {
+  "Oct 2026": {
+   "net_assets_bn": 6813.053,
+   "ucis": 2950,
+   "fund_units": 13213,
+   "change_12m_pct": 10.56
+  }
+ },
+ "luxembourg_last_year_bn": 6162.301,
+ "ireland": {
+  "Aug 2026": {
+   "total_eur_m": 6430484,
+   "ucits_eur_m": 5389296,
+   "funds_incl_subfunds": 9673
+  },
+  "2025": {
+   "total_eur_m": 5515565,
+   "ucits_eur_m": 4552679,
+   "funds_incl_subfunds": 9302
+  }
+ },
+ "ireland_published_growth_pct": {
+  "total": 17,
+  "ucits": 18
+ },
+ "sources": [
+  "https://www.bvi.de/fileadmin/user_upload/Statistik/2026_09_30_Investmentstatistik_Gesamtmarkt_DE.pdf",
+  "https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/",
+  "https://www.cssf.lu/fr/2025/12/situation-globale-des-organismes-de-placement-collectif-a-la-fin-du-mois-doctobre-2025/",
+  "https://www.irishfunds.ie/facts-figures/industry-statistics/total-irish-domiciled-funds/",
+  "https://www.irishfunds.ie/facts-figures/industry-statistics/irish-domiciled-ucits/"
+ ]
+}
