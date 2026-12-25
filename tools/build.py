@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build index.html and archive.html, check the rendered numbers, take screenshots.
 Refuses to run unless reports/latest.json says the current data is verified. Needs: pip install playwright (Chromium)."""
-import csv, json, subprocess, re, sys, shutil, threading, functools, http.server, pathlib, datetime, html, glob
+import csv, hashlib, json, subprocess, re, sys, shutil, threading, functools, http.server, pathlib, datetime, html, glob
 from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent
 rep = json.load(open(R / "reports/latest.json"))
@@ -15,8 +15,9 @@ def one(a, b):
     assert src.count(a) == 1, a
     src = src.replace(a, b)
 one('<p>Sources: ', f'<p>Figures checked against the publishers on {nice}, {rep["values_compared_with_source"]} values compared. <a href="reports/latest.json">Check report</a></p>\n <p>Sources: ')
-head = lambda t: f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{t}</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="stylesheet" href="assets/fonts.css"><style>body{{margin:0}}html{{scroll-behavior:auto}}</style>'
-(R / "index.html").write_text(head("CoreMarkets") + '<script src="assets/d3.min.js"></script><script src="assets/runtime.js"></script></head><body><div id="dash-root">\n' + src + "\n</div></body></html>\n", encoding="utf-8")
+ver = lambda f: f + '?v=' + hashlib.sha256((R / f).read_bytes()).hexdigest()[:10]  # new address whenever a file changes, so browsers never mix old and new files
+head = lambda t: f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{t}</title><meta name="description" content="Fund markets in Germany, Luxembourg and Ireland, compared with last year"><link rel="stylesheet" href="{ver("assets/fonts.css")}"><style>body{{margin:0}}html{{scroll-behavior:auto}}</style>'
+(R / "index.html").write_text(head("CoreMarkets") + f'<script src="{ver("assets/d3.min.js")}"></script><script src="{ver("assets/runtime.js")}"></script></head><body><div id="dash-root">\n' + src + "\n</div></body></html>\n", encoding="utf-8")
 
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
